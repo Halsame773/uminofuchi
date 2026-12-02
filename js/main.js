@@ -16,7 +16,9 @@
       {'表示': 'TRUE', '個体番号': 'KN-001', '名前': 'エフィラ', '学名': 'Medusanthropus infantis', '状態': '回遊中', '友好度': '高', '発見海域': '夜半層', '意思疎通': '良好', '危険度': '要観察', '観測状況': '継続中', '画像': 'cast-kn001.jpg'},
       {'表示': 'TRUE', '個体番号': 'KN-002', '名前': 'ペルシエール', '学名': 'Conchianthropus habitans', '状態': '調査中', '友好度': '中', '発見海域': '調査中', '意思疎通': '調査中', '危険度': '調査中', '観測状況': '調査中', '画像': 'cast-kn002.jpg'}
     ],
-    faq: []
+    faq: [
+      {'表示': 'TRUE', '質問': 'ボイチェンでも応募可能ですか？', '回答': '可能です。\n当イベントでは声とアバターのイメージを重視します。'}
+    ]
   };
 
   // 海淵種カードに並べる項目（シートの列名）
@@ -123,7 +125,7 @@
   function renderFaq(rows) {
     const items = rows.filter(r => shown(r) && r['質問']);
     faqBox.innerHTML = items.length
-      ? items.map(f => `<details><summary>${esc(f['質問'])}</summary><div class="ans">${esc(f['回答'])}</div></details>`).join('')
+      ? items.map(f => `<div class="item"><p class="q">Q.${esc(f['質問'])}</p>${f['回答'] ? `<p class="a">A.${esc(f['回答'])}</p>` : ''}</div>`).join('')
       : '<p class="empty">ただいま準備中です。</p>';
   }
 
