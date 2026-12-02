@@ -143,3 +143,20 @@ a{color:inherit}
 .doc-body a{color:var(--logo)}
 .doc-date{margin-top:32px!important;text-align:right;font-size:13px;color:var(--ink-sub)}
 @media (max-width:600px){.doc-body{padding:28px 20px;font-size:14px}}
+
+/* 告知の記事ページ */
+.article{padding:56px 0 120px}
+.article-head{text-align:center}
+.article-date{margin:0;font-size:22px;letter-spacing:.06em;color:var(--logo)}
+.article-head h1{margin:6px 0 0;font-size:32px;line-height:1.4;letter-spacing:.08em;color:var(--logo)}
+.article-lead{width:min(var(--w-content),100% - 32px);margin:36px auto 0;text-align:center;font-size:16px;line-height:1.75;letter-spacing:.08em;font-weight:700;color:var(--logo)}
+.article-photos{width:min(1244px,100% - 32px);margin:20px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 64px}
+.article-photos figure{margin:0}
+.article-photos img{width:100%;aspect-ratio:357/200;object-fit:cover}
+.article-photos figcaption{margin-top:36px;font-size:16px;line-height:1.7;letter-spacing:.08em;font-weight:700;color:var(--logo)}
+.article-photos figcaption b{display:block}
+.to-top{margin:120px 0 0;text-align:center}
+.to-top a{font-size:20px;letter-spacing:.06em;color:var(--logo);text-decoration:none}
+.to-top a:hover{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:900px){.article-photos{grid-template-columns:minmax(0,1fr);max-width:480px;gap:32px}.article-photos figcaption{margin-top:12px}.article-lead br{display:none}.article-lead{text-align:left}}
+@media (max-width:600px){.article-date{font-size:16px}.article-head h1{font-size:22px}.article-lead{font-size:14px}.article-photos figcaption{font-size:14px}.to-top{margin-top:72px}}

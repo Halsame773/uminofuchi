@@ -82,6 +82,7 @@
   const newsBox = document.getElementById('news-cards');
   const dotsBox = document.getElementById('news-dots');
   function renderNews(rows) {
+    if (!newsBox) return;
     const items = rows.filter(shown);
     newsBox.innerHTML = items.map(n => {
       // 「logo」または画像の指定なし → 海淵交信室のロゴ画像
@@ -115,9 +116,9 @@
     cards.forEach((c, i) => { const r = c.getBoundingClientRect(), k = Math.abs(r.left + r.width / 2 - mid); if (k < d) { d = k; best = i; } });
     dots.forEach((b, i) => b.setAttribute('aria-current', String(i === best)));
   }
-  newsBox.addEventListener('scroll', () => requestAnimationFrame(markNews), {passive: true});
+  if (newsBox) newsBox.addEventListener('scroll', () => requestAnimationFrame(markNews), {passive: true});
   window.addEventListener('resize', markNews);
-  newsBox.addEventListener('keydown', e => {
+  if (newsBox) newsBox.addEventListener('keydown', e => {
     const cur = [...dotsBox.children].findIndex(b => b.getAttribute('aria-current') === 'true');
     if (e.key === 'ArrowRight') { e.preventDefault(); showNews(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); showNews(cur - 1); }
@@ -126,6 +127,7 @@
   /* ---------- 海淵種 ---------- */
   const castBox = document.getElementById('cast-cards');
   function renderCast(rows) {
+    if (!castBox) return;
     castBox.innerHTML = rows.filter(shown).map(c => {
       const src = imgSrc(c['画像']);
       return `<article class="cast">
@@ -143,6 +145,7 @@
   /* ---------- よくあるご質問 ---------- */
   const faqBox = document.getElementById('faq');
   function renderFaq(rows) {
+    if (!faqBox) return;
     const items = rows.filter(r => shown(r) && r['質問']);
     faqBox.innerHTML = items.length
       ? items.map(f => `<div class="item"><p class="q">Q.${esc(f['質問'])}</p>${f['回答'] ? `<p class="a">A.${esc(f['回答'])}</p>` : ''}</div>`).join('')
@@ -154,7 +157,8 @@
   renderCast(FALLBACK.cast);
   renderFaq(FALLBACK.faq);
 
-  const tabs = [['news', renderNews], ['cast', renderCast], ['faq', renderFaq]];
+  // このページにある欄のシートだけ読み込む
+  const tabs = [['news', renderNews, newsBox], ['cast', renderCast, castBox], ['faq', renderFaq, faqBox]].filter(t => t[2]);
   tabs.forEach(([tab, render]) => {
     loadTab(tab).then(render).catch(err => console.warn('シートを読めなかったので、内蔵データで表示しています', err.message));
   });
