@@ -52,11 +52,13 @@ a{color:inherit}
 .info strong{font-size:36px;line-height:1;letter-spacing:.12em}
 .info span{font-size:20px;line-height:1;letter-spacing:.12em}
 
-/* セクション見出し（共通） */
+/* セクション見出し（共通）
+   字間（letter-spacing）は最後の文字の後ろにも空きが付くので、
+   同じ幅を左にも足して、文字を線の中心にそろえる */
 .ttl{text-align:center;padding-top:44px;margin-bottom:28px}
 .ttl::before{content:"";display:block;width:228px;height:8px;margin:0 auto 14px;background:url(../images/line.png) center/100% 100% no-repeat}
-.ttl h2{margin:0;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:.14em;opacity:.8}
-.ttl small{display:block;margin-top:8px;font-size:12px;line-height:1;letter-spacing:.4em;opacity:.7}
+.ttl h2{margin:0;padding-left:.14em;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:.14em;opacity:.8}
+.ttl small{display:block;margin-top:8px;padding-left:.4em;font-size:12px;line-height:1;letter-spacing:.4em;opacity:.7}
 .news .ttl small{color:#848a99}
 .about .ttl,.aby .ttl,.qa .ttl{color:var(--text)}
 
