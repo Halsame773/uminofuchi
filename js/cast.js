@@ -23,9 +23,10 @@
     const c = items.find(r => r['個体番号'] === wantedId) || items[0];
     document.title = `${c['名前']}｜友好海淵種｜海淵交信室`;
 
-    const photo = imgSrc(c['写真']) || imgSrc(c['画像']);
+    // シートに指定のない写真は、代わりの画像を出さずに「なし」と表示する
+    const photo = imgSrc(c['写真']);
     const gallery = list(c['ギャラリー']).map(imgSrc).filter(Boolean);
-    if (!gallery.length && imgSrc(c['画像'])) gallery.push(imgSrc(c['画像']));
+    const none = '<div class="none">なし</div>';
     const hits = list(c['回遊海域']);
 
     detail.innerHTML = `
@@ -34,16 +35,16 @@
         <p lang="la">${esc(c['学名'])}</p>
       </header>
       <div class="cd-row">
-        ${photo ? `<figure class="cd-photo"><img class="photo" src="${esc(photo)}" alt="${esc(c['名前'])}">
-          ${c['撮影'] ? `<figcaption>撮影：${esc(c['撮影'])}</figcaption>` : ''}</figure>` : '<div></div>'}
+        <figure class="cd-photo">${photo ? `<img class="photo" src="${esc(photo)}" alt="${esc(c['名前'])}">` : none}
+          ${photo && c['撮影'] ? `<figcaption>撮影：${esc(c['撮影'])}</figcaption>` : ''}</figure>
         <div class="cd-text">${c['生態'] ? `<p class="cd-label">【生態】</p>${paras(c['生態'])}` : ''}</div>
       </div>
       <div class="cd-row">
         <dl class="cd-stats">${STATS.map(([label, key]) => `<div><dt>${esc(label)}：</dt><dd>${esc(c[key] || '—')}</dd></div>`).join('')}</dl>
-        ${gallery.length ? `<div class="cd-gallery" aria-roledescription="スライド" aria-label="${esc(c['名前'])}の写真">
-          <img class="photo" src="${esc(gallery[0])}" alt="${esc(c['名前'])}の写真 1枚目">
+        <div class="cd-gallery" aria-roledescription="スライド" aria-label="${esc(c['名前'])}の写真">
+          ${gallery.length ? `<img class="photo" src="${esc(gallery[0])}" alt="${esc(c['名前'])}の写真 1枚目">` : none}
           ${gallery.length > 1 ? `<button type="button" class="prev" aria-label="前の写真"></button><button type="button" class="next" aria-label="次の写真"></button>` : ''}
-        </div>` : '<div></div>'}
+        </div>
       </div>
       <div class="cd-row">
         <figure class="cd-area">
@@ -56,7 +57,8 @@
         </figure>
         <div class="cd-text">${paras(c['目撃情報'])}</div>
       </div>`;
-    withFallback(detail, img => img.closest('figure, .cd-gallery')?.classList.add('no-photo'));
+    // ファイルが見つからない写真も「なし」に置きかえる
+    withFallback(detail, img => { img.closest('figure')?.querySelector('figcaption')?.remove(); img.insertAdjacentHTML('afterend', none); img.remove(); });
 
     // 写真の切り替え
     const g = detail.querySelector('.cd-gallery');

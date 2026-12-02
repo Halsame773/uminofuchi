@@ -31,35 +31,27 @@
 </header>
 
 <main id="top">
-  <section class="news" id="news">
-    <div class="ttl"><h2>告知</h2><small>NEWS</small></div>
-    <div class="cards" id="news-cards" tabindex="0" aria-label="告知の一覧"></div>
-    <div class="dots" id="news-dots" role="group" aria-label="告知の切り替え"></div>
+  <section class="hero" aria-label="キービジュアル">
+    <video class="hero-video" src="video/hero.mp4" poster="images/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="wrap">
+      <p class="brand"><img src="images/title.png" alt="海の淵にて" width="524" height="115"></p>
+      <p class="tagline">VRChat RP接客イベント</p>
+    </div>
   </section>
 
+  <section class="info" aria-label="開室情報">
+    <strong>2027年2月 OPEN予定</strong>
+    <span>第4木曜日 22-23時</span>
+  </section>
 
-  <article class="article" aria-labelledby="article-title">
-    <header class="article-head">
-      <p class="article-date"><time>A.S.349　12月1日</time></p>
-      <h1 id="article-title">海淵交信室の改装工事が完了しました</h1>
-    </header>
-    <p class="article-lead">この度、海淵交信室の改装工事が完了し、新設備がオープンしました。<br>本施設は、危険を伴うことなく電子空間を通じて、安全に海淵種と交流できる、新しい形の体験型施設です。<br>現在は関係者のみ入場可能ですが、A.S.350年2月には一般公開予定です。</p>
-    <div class="article-photos">
-      <figure>
-        <img src="images/renewal-1.jpg" alt="海淵種紹介のエリア。壁に展示パネルが並んでいる" width="355" height="199">
-        <figcaption><b>【海淵種紹介】</b>様々な海域に生息する「海淵種」の生態や特徴を、展示パネルやスタッフの説明を通じて詳しく知ることができます。</figcaption>
-      </figure>
-      <figure>
-        <img src="images/renewal-2.jpg" alt="交流席。大きな窓の向こうを魚の群れが泳いでいる" width="354" height="199">
-        <figcaption><b>【交流席】</b>VR技術を駆使し、臨場感あふれる電子空間で安全に滞在・交流ができるスペースです。</figcaption>
-      </figure>
-      <figure>
-        <img src="images/renewal-3.jpg" alt="エントランス。ドーム状の天井の下に回廊が広がっている" width="355" height="199">
-        <figcaption><b>【エントランス】</b></figcaption>
-      </figure>
-    </div>
-    <p class="to-top"><a href="index.html">TOPへ</a></p>
-  </article>
+  <div class="news news-page">
+    <article class="article" id="article" aria-labelledby="article-title"></article>
+    <nav class="news-others" aria-label="ほかの告知">
+      <div class="cards mini-news" id="news-cards" tabindex="0"></div>
+      <div class="dots" id="news-dots" role="group" aria-label="告知の切り替え"></div>
+      <p class="to-top"><a href="index.html">TOPへ</a></p>
+    </nav>
+  </div>
 </main>
 
 <footer class="ft" id="footer">
@@ -78,6 +70,7 @@
 
 <script src="js/header.js"></script>
 <script src="js/data.js"></script>
+<script src="js/article.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
