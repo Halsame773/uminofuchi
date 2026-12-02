@@ -40,8 +40,10 @@ a{color:inherit}
 .x-link{width:44px;height:44px;display:grid;place-items:center;font:300 32px/1 Arial,sans-serif;color:#2a2f3c;text-decoration:none}
 
 /* キービジュアル */
-.hero{height:530px;background:#0d1a26 url(../images/hero.jpg) center bottom/cover no-repeat;display:flex;align-items:flex-end}
-.hero .wrap{padding-bottom:28px}
+.hero{position:relative;overflow:hidden;height:530px;background:#0d1a26 url(../images/hero-poster.jpg) center/cover no-repeat;display:flex;align-items:flex-end}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(8,16,28,.45));pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-bottom:28px}
 .brand{margin:0 0 4px;line-height:0}
 .brand img{width:352px;height:auto}
 .tagline{margin:0 0 0 6px;font-size:16px;line-height:1.8;letter-spacing:.2em;color:rgba(255,255,255,.75)}
@@ -129,7 +131,7 @@ a{color:inherit}
   .ft-links{align-items:flex-start}.ft-links a{font-size:14px}
   .ft-brand img{width:240px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-video{display:none}}
 
 /* プライバシーポリシー */
 .doc{background:var(--bg-pale);padding-bottom:96px}

@@ -24,6 +24,10 @@
   // 海淵種カードに並べる項目（シートの列名）
   const CAST_STATS = ['友好度', '発見海域', '意思疎通', '危険度', '観測状況', '個体番号'];
 
+  /* ---------- 背景動画：動きを減らす設定の人には止めて、静止画を見せる ---------- */
+  const heroVideo = document.querySelector('.hero-video');
+  if (heroVideo && matchMedia('(prefers-reduced-motion: reduce)').matches) heroVideo.pause();
+
   /* ---------- 共通の小道具 ---------- */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const shown = r => String(r['表示'] ?? '').trim().toUpperCase() === 'TRUE';
