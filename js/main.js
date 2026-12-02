@@ -68,9 +68,9 @@
   function renderNews(rows) {
     const items = rows.filter(shown);
     newsBox.innerHTML = items.map(n => {
-      const pic = String(n['画像']).trim() === 'logo' || !imgSrc(n['画像'])
-        ? '<img class="mark" src="images/logo-white.png" alt=""><b>海淵交信室</b>'
-        : `<img class="photo" src="${esc(imgSrc(n['画像']))}" alt="">`;
+      // 「logo」または画像の指定なし → 海淵交信室のロゴ画像
+      const file = String(n['画像']).trim() === 'logo' || !imgSrc(n['画像']) ? 'images/news-logo.jpg' : imgSrc(n['画像']);
+      const pic = `<img class="photo" src="${esc(file)}" alt="">`;
       const link = safeLink(n['リンク']);
       const tag = link ? `a href="${esc(link)}"` : 'article';
       return `<${tag} class="nc">
