@@ -1,0 +1,74 @@
+/* 海淵交信室 公式サイト：各ページで共通に使う、スプレッドシートの読み込みと小道具
+   告知・海淵種・よくあるご質問は、Googleスプレッドシート「海淵交信室 サイトデータ」から読み込みます。
+   シートが読めないとき（公開前、通信エラーなど）は、下の FALLBACK の内容を表示します。 */
+{
+  // スプレッドシートのID（URLの /d/ と /edit の間の文字列）
+  const SHEET_ID = '1j4MADpHFNc7IiOP-Gl9oUH0uV1KjwqXoQY9WNy38QVk';
+
+  // シートが読めないときに表示する内容（シートの列名と同じ名前）
+  const FALLBACK = {
+    news: [
+      {'表示': 'TRUE', '日付': 'A.S.349/12/01', 'タイトル1行目': '海淵更新室', 'タイトル2行目': '改装完了', '画像': '000-NewsImage.png', 'リンク': ''},
+      {'表示': 'TRUE', '日付': 'A.S.330/08/17', 'タイトル1行目': '友好海淵種', 'タイトル2行目': '新たに発見', '画像': '002-NewsImage.png', 'リンク': ''},
+      {'表示': 'TRUE', '日付': 'A.S.328/09/13', 'タイトル1行目': '友好海淵種', 'タイトル2行目': '新たに発見', '画像': '001-NewsImage.png', 'リンク': ''}
+    ],
+    cast: [
+      {'表示': 'TRUE', '個体番号': 'KN-001', '名前': 'エフィラ', '学名': 'Medusanthropus infantis', '状態': '回遊中', '友好度': '高', '発見海域': '夜半層', '意思疎通': '良好', '危険度': '要観察', '観測状況': '継続中', '画像': '001-Image.jpg', '生態': 'クラゲに類似した形態的特徴を有する海淵種。\n海淵種に関する知見が乏しかった時期において、初めて人語を発する様子が確認された個体である。\n初回の発話は、業務中の観測員による発言を学習・模倣したものと推測される。', '目撃情報': '主な目撃地点は、海淵交信室が位置する夜半層である。\n人間に対して非常に友好的な反応を示し、深層からの残留物を贈与する行動が確認されている。\n一方で、人間の身体的特性に対する理解は十分ではない。自身と同様に水中を自由に遊泳できるものと認識している節があり、しばしば人間を深層へ誘導しようとする行動が見られる。', '回遊海域': '夜半層,宵闇層', '写真': '001-Main.jpg', '撮影': '海淵交信室員', 'ギャラリー': '001-Gallery1.png'},
+      {'表示': 'TRUE', '個体番号': 'KN-002', '名前': 'ペルシエール', '学名': 'Conchianthropus habitans', '状態': '調査中', '友好度': '中', '発見海域': '調査中', '意思疎通': '調査中', '危険度': '調査中', '観測状況': '調査中', '画像': '002-Image.jpg'}
+    ],
+    faq: [
+      {'表示': 'TRUE', '質問': 'ボイチェンでも応募可能ですか？', '回答': '可能です。\n当イベントでは声とアバターのイメージを重視します。'}
+    ]
+  };
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const shown = r => String(r['表示'] ?? '').trim().toUpperCase() === 'TRUE';
+  // 画像はサイトの images フォルダにあるファイル名だけを受け付ける
+  const imgSrc = name => /^[\w.-]+\.(jpe?g|png|webp|gif)$/i.test(String(name).trim()) ? 'images/' + String(name).trim() : '';
+  // 画像が見つからないとき：同じ名前で拡張子だけ違うファイル（.png/.jpg/.jpeg/.webp）を順に試し、
+  // それでもなければ onMissing を実行する
+  function withFallback(root, onMissing) {
+    root.querySelectorAll('img.photo').forEach(img => {
+      const base = img.getAttribute('src').replace(/\.[a-z]+$/i, '');
+      const tries = ['.png', '.jpg', '.jpeg', '.webp'].map(e => base + e).filter(u => u !== img.getAttribute('src'));
+      img.addEventListener('error', function next() {
+        const u = tries.shift();
+        if (u) img.src = u; else { img.removeEventListener('error', next); onMissing(img); }
+      });
+    });
+  }
+  const safeLink = url => /^https?:\/\//i.test(String(url).trim()) ? String(url).trim() : '';
+
+  // CSVを2次元配列に（ダブルクォート・改行入りのセルにも対応）
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (c === '"') q = false;
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function toObjects(rows) {
+    const [head = [], ...body] = rows;
+    const keys = head.map(h => h.trim());
+    return body.map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] ?? '').trim()])));
+  }
+  async function loadTab(tab) {
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`;
+    const res = await fetch(url, {cache: 'no-store'});
+    if (!res.ok) throw new Error(tab + ': ' + res.status);
+    const text = await res.text();
+    if (text.trimStart().startsWith('<')) throw new Error(tab + ': シートが公開されていません');
+    return toObjects(parseCSV(text));
+  }
+
+  window.KAIEN = {SHEET_ID, FALLBACK, esc, shown, imgSrc, withFallback, safeLink, parseCSV, toObjects, loadTab};
+}
