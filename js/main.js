@@ -29,6 +29,18 @@
   const shown = r => String(r['表示'] ?? '').trim().toUpperCase() === 'TRUE';
   // 画像はサイトの images フォルダにあるファイル名だけを受け付ける
   const imgSrc = name => /^[\w.-]+\.(jpe?g|png|webp|gif)$/i.test(String(name).trim()) ? 'images/' + String(name).trim() : '';
+  // 画像が見つからないとき：同じ名前で拡張子だけ違うファイル（.png/.jpg/.jpeg/.webp）を順に試し、
+  // それでもなければ onMissing を実行する
+  function withFallback(root, onMissing) {
+    root.querySelectorAll('img.photo').forEach(img => {
+      const base = img.getAttribute('src').replace(/\.[a-z]+$/i, '');
+      const tries = ['.png', '.jpg', '.jpeg', '.webp'].map(e => base + e).filter(u => u !== img.getAttribute('src'));
+      img.addEventListener('error', function next() {
+        const u = tries.shift();
+        if (u) img.src = u; else { img.removeEventListener('error', next); onMissing(img); }
+      });
+    });
+  }
   const safeLink = url => /^https?:\/\//i.test(String(url).trim()) ? String(url).trim() : '';
 
   // CSVを2次元配列に（ダブルクォート・改行入りのセルにも対応）
@@ -80,9 +92,7 @@
       </${link ? 'a' : 'article'}>`;
     }).join('');
     // 画像が見つからないときは、海淵交信室のロゴ画像に切り替える
-    newsBox.querySelectorAll('img.photo').forEach(img => img.addEventListener('error', () => {
-      if (!img.src.endsWith('images/news-logo.jpg')) img.src = 'images/news-logo.jpg';
-    }, {once: true}));
+    withFallback(newsBox, img => { img.src = 'images/news-logo.jpg'; });
     dotsBox.innerHTML = items.map((n, i) =>
       `<button type="button" aria-label="${i + 1}件目の告知" aria-current="false"></button>`).join('');
     [...dotsBox.children].forEach((b, i) => b.addEventListener('click', () => showNews(i)));
@@ -123,7 +133,7 @@
       </article>`;
     }).join('');
     // 画像が見つからないときは、写真の枠ごと隠す
-    castBox.querySelectorAll('img.photo').forEach(img => img.addEventListener('error', () => img.remove(), {once: true}));
+    withFallback(castBox, img => img.remove());
   }
 
   /* ---------- よくあるご質問 ---------- */
