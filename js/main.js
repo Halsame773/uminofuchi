@@ -79,6 +79,10 @@
         <h3>${esc(n['タイトル1行目'])}${n['タイトル2行目'] ? '<br>' + esc(n['タイトル2行目']) : ''}</h3>
       </${link ? 'a' : 'article'}>`;
     }).join('');
+    // 画像が見つからないときは、海淵交信室のロゴ画像に切り替える
+    newsBox.querySelectorAll('img.photo').forEach(img => img.addEventListener('error', () => {
+      if (!img.src.endsWith('images/news-logo.jpg')) img.src = 'images/news-logo.jpg';
+    }, {once: true}));
     dotsBox.innerHTML = items.map((n, i) =>
       `<button type="button" aria-label="${i + 1}件目の告知" aria-current="false"></button>`).join('');
     [...dotsBox.children].forEach((b, i) => b.addEventListener('click', () => showNews(i)));
@@ -118,6 +122,8 @@
         <p class="sci" lang="la">${esc(c['学名'])}</p>
       </article>`;
     }).join('');
+    // 画像が見つからないときは、写真の枠ごと隠す
+    castBox.querySelectorAll('img.photo').forEach(img => img.addEventListener('error', () => img.remove(), {once: true}));
   }
 
   /* ---------- よくあるご質問 ---------- */
