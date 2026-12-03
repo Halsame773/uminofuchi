@@ -163,13 +163,13 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.past-wrap{transition:none}}
 .news-line::before{content:"";position:absolute;left:11px;top:0;bottom:8px;width:5px;border-radius:3px;background:var(--logo);opacity:.7}
 .nl{position:relative;padding-left:62px;margin-bottom:18px}
-.nl::before{content:"";position:absolute;left:0;top:13px;width:27px;height:27px;border:3px solid #fff;border-radius:50%;background:#8dbff9}
+.nl::before{content:"";box-sizing:border-box;position:absolute;left:0;top:13px;width:27px;height:27px;border:3px solid #fff;border-radius:50%;background:#8dbff9}
 .nl.alt::before{background:#77a3bd}
 .nl a{position:relative;display:flex;align-items:center;gap:28px;min-height:53px;padding:13px 16px 13px 22px;border-radius:12px;background:#77a3bd;box-shadow:0 4px 4px rgba(0,0,0,.25);color:#fff;text-decoration:none;font-size:16px;line-height:1.5;letter-spacing:.03em}
 .nl.alt a{background:#8dbff9}
 .nl time{flex:none}
 .nl .more{position:absolute;right:14px;bottom:4px;font-size:12px;line-height:1}
-.nl a:hover .txt{text-decoration:underline;text-underline-offset:4px}
+.nl a:hover .more{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:600px){
   .nl{padding-left:44px}
   .nl a{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px 26px;font-size:14px;letter-spacing:.04em}
