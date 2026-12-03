@@ -18,7 +18,7 @@
     <a class="logo" href="#top"><img src="images/logo.png" alt=""><span>海淵交信室</span></a>
     <nav class="nav" aria-label="メインメニュー">
       <a href="#top">HOME</a>
-      <a href="news.html">告知</a>
+      <a href="#news">告知</a>
       <a href="#about">海淵交信室</a>
       <a href="#abyssian">海淵種紹介</a>
       <a href="#qa">Q&amp;A</a>
@@ -48,8 +48,10 @@
     <div class="ttl"><h2>告知</h2><small>NEWS</small></div>
     <div class="cards" id="news-cards" tabindex="0" aria-label="告知の一覧"></div>
     <div class="dots" id="news-dots" role="group" aria-label="告知の切り替え"></div>
-    <p class="past-toggle"><button type="button" id="news-more" aria-expanded="false" aria-controls="news-past">過去の告知を見る</button></p>
-    <ol class="news-line" id="news-past" hidden></ol>
+    <p class="past-toggle"><button type="button" id="news-more" aria-expanded="false" aria-controls="news-past-wrap">過去の告知を見る</button></p>
+    <div class="past-wrap" id="news-past-wrap" inert>
+      <div class="past-in"><ol class="news-line" id="news-past"></ol></div>
+    </div>
   </section>
 
   <section class="about" id="about">

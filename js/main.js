@@ -63,7 +63,10 @@
   if (pastBtn && pastBox) pastBtn.addEventListener('click', () => {
     const open = pastBtn.getAttribute('aria-expanded') !== 'true';
     pastBtn.setAttribute('aria-expanded', String(open));
-    pastBox.hidden = !open;
+    // 開閉はCSSのスライドアニメーション（.open）。閉じているあいだは中のリンクに移動できないようにする
+    const wrap = document.getElementById('news-past-wrap');
+    wrap.classList.toggle('open', open);
+    wrap.inert = !open;
     pastBtn.textContent = open ? '過去の告知を閉じる' : '過去の告知を見る';
   });
   function showNews(i, behavior = 'smooth') {
