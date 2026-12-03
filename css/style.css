@@ -165,16 +165,18 @@ a{color:inherit}
 .nl{position:relative;padding-left:62px;margin-bottom:18px}
 .nl::before{content:"";box-sizing:border-box;position:absolute;left:0;top:13px;width:27px;height:27px;border:3px solid #fff;border-radius:50%;background:#8dbff9}
 .nl.alt::before{background:#77a3bd}
-.nl a{position:relative;display:flex;align-items:center;gap:28px;min-height:53px;padding:13px 16px 13px 22px;border-radius:12px;background:#77a3bd;box-shadow:0 4px 4px rgba(0,0,0,.25);color:#fff;text-decoration:none;font-size:16px;line-height:1.5;letter-spacing:.03em}
+.nl a{position:relative;display:flex;align-items:center;gap:28px;height:53px;padding:13px 16px 13px 22px;border-radius:12px;background:#77a3bd;box-shadow:0 4px 4px rgba(0,0,0,.25);color:#fff;text-decoration:none;font-size:16px;line-height:1.5;letter-spacing:.03em}
 .nl.alt a{background:#8dbff9}
 .nl time{flex:none}
+/* 帯の太さは固定。入りきらない文は「…」で省略する */
+.nl .txt{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .nl .more{position:absolute;right:8px;bottom:3px;font-size:12px;line-height:1}
 .nl a{transition:transform .2s,box-shadow .2s}
 .nl a:hover,.nl a:focus-visible{transform:translateY(-4px);box-shadow:0 8px 14px rgba(19,20,22,.35)}
 @media (prefers-reduced-motion:reduce){.nl a{transition:none}.nl a:hover,.nl a:focus-visible{transform:none}}
 @media (max-width:600px){
   .nl{padding-left:44px}
-  .nl a{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px 20px;font-size:14px;letter-spacing:.04em}
+  .nl a{gap:12px;padding:13px 12px 13px 14px;font-size:14px;letter-spacing:.02em}
 }
 
 /* 告知の記事ページ（news.html?id=日付） */

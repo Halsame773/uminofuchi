@@ -49,13 +49,14 @@
     markNews();
     renderPast(items);
   }
-  // 「過去の告知を見る」で開く一覧
+  // 「過去の告知を見る」で開く一覧（帯に入りきらない文は「…」で省略し、カーソルを合わせると全文が出る）
+  const lineText = n => n['一覧の文'] || n['記事タイトル'] || [n['タイトル1行目'], n['タイトル2行目']].filter(Boolean).join(' ');
   function renderPast(items) {
     if (!pastBox) return;
     pastBox.innerHTML = items.map((n, i) => `<li class="nl${i % 2 ? ' alt' : ''}">
       <a href="${esc(cardHref(n))}">
         <time>${esc(fmtDate(n['日付']))}</time>
-        <span class="txt">${esc(n['一覧の文'] || n['記事タイトル'] || [n['タイトル1行目'], n['タイトル2行目']].filter(Boolean).join(' '))}</span>
+        <span class="txt" title="${esc(lineText(n))}">${esc(lineText(n))}</span>
         <span class="more" aria-hidden="true">more→</span>
       </a>
     </li>`).join('');
