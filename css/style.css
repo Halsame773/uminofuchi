@@ -215,18 +215,19 @@ a{color:inherit}
 
 /* 友好海淵種の紹介ページ（Figma「Abyssian01 / PC02」） */
 .cd{background:linear-gradient(var(--bg-deep),var(--bg-qa));color:var(--text);padding-bottom:44px}
-.cd .ttl{padding-top:44px;margin-bottom:75px}
+.cd .ttl{padding-top:44px;margin-bottom:56px}
 /* 名前の線（左端）を基準に、デザインと同じ位置に並べる */
-.cd-in{width:790px;margin-inline:auto}
+.cd-in{width:725px;margin-inline:auto}
 .cd-name{position:relative;padding-left:23px;color:#d9d9d9}
 .cd-name::before,.cd-name::after{content:"";position:absolute;top:3px;bottom:0;background:#d9d9d9}
 .cd-name::before{left:0;width:6px}.cd-name::after{left:11px;width:3px}
 .cd-name h1{margin:0;font-size:36px;line-height:1.1;letter-spacing:.17em;font-weight:700}
 .cd-name p{margin:7px 0 0 7px;font-size:20px;line-height:1;letter-spacing:.17em}
 .cd-row{display:grid;align-items:start}
-.cd-row:nth-of-type(1){grid-template-columns:326px 318px;column-gap:39px;margin:21px 0 0 53px}
-.cd-row:nth-of-type(2){grid-template-columns:263px 359px;column-gap:51px;margin:7px 0 0 58px;align-items:center}
-.cd-row:nth-of-type(3){grid-template-columns:279px 327px;column-gap:58px;margin:13px 0 0 63px}
+.cd-row{grid-template-columns:326px 359px;column-gap:40px;justify-items:center}
+.cd-row:nth-of-type(1){margin-top:24px}
+.cd-row:nth-of-type(2){margin-top:40px;align-items:center}
+.cd-row:nth-of-type(3){margin-top:40px;align-items:center}
 .cd-photo{margin:0;width:326px}
 .cd-photo img,.cd-photo .none{width:326px;height:246px;object-fit:cover}
 .cd-photo figcaption{margin-top:8px;padding-right:5px;text-align:right;font-size:12px;letter-spacing:.17em;line-height:1}
@@ -255,9 +256,9 @@ a{color:inherit}
 .layer.hit .lname{color:#b8312f;font-weight:700}
 .ruins{position:absolute;left:23px;bottom:24px;width:190px;height:109px;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cd-row:last-of-type .cd-text{margin-top:26px}
+.cd-text{width:100%}
 .cd-empty{text-align:center;opacity:.7}
-.cd-others{margin-top:64px}
+.cd-others{margin-top:72px}
 .mini-cards{position:relative;display:flex;gap:8px;justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px;scrollbar-width:none}
 .mini-cards::-webkit-scrollbar{display:none}
 .mini{position:relative;flex:0 0 85px;height:128px;scroll-snap-align:center;border-radius:8px;overflow:hidden;background:#242e38;box-shadow:0 1.5px 2px rgba(19,20,22,.5);color:var(--text);text-decoration:none;opacity:.46;transition:opacity .2s}
@@ -271,8 +272,9 @@ a{color:inherit}
 @media (max-width:821px){
   .cd-in{width:auto;padding-inline:16px}
   .cd-name{width:359px;margin-inline:auto}
-  .cd-row:nth-of-type(n){grid-template-columns:auto;justify-content:center;justify-items:center;row-gap:24px;margin:28px 0 0}
-  .cd-text,.cd-row:last-of-type .cd-text{width:359px;margin-top:0}
+  .cd-row:nth-of-type(n){grid-template-columns:auto;justify-content:center;justify-items:center;row-gap:24px;margin-top:40px}
+  .cd-row:nth-of-type(1){margin-top:24px}
+  .cd-text{width:359px}
 }
 @media (max-width:600px){
   .cd .ttl{margin-bottom:48px}
@@ -280,7 +282,7 @@ a{color:inherit}
 }
 /* スマホ（幅391px以下）：画面より大きいものだけ、画面の幅に合わせる */
 @media (max-width:391px){
-  .cd-name,.cd-text,.cd-row:last-of-type .cd-text{width:100%}
+  .cd-name,.cd-text{width:100%}
   .cd-row:nth-of-type(n){grid-template-columns:minmax(0,1fr);justify-items:center}
   .cd-photo{width:100%;max-width:326px}
   .cd-photo img,.cd-photo .none{width:100%;height:auto;aspect-ratio:326/246}
