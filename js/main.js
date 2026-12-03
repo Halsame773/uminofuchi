@@ -56,7 +56,7 @@
       <a href="${esc(cardHref(n))}">
         <time>${esc(fmtDate(n['日付']))}</time>
         <span class="txt">${esc(n['一覧の文'] || n['記事タイトル'] || [n['タイトル1行目'], n['タイトル2行目']].filter(Boolean).join(' '))}</span>
-        <span class="more" aria-hidden="true">Show more→</span>
+        <span class="more" aria-hidden="true">more→</span>
       </a>
     </li>`).join('');
   }
