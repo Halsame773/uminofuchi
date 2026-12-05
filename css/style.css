@@ -193,20 +193,21 @@ a{color:inherit}
 .article-photos figcaption{margin-top:16px;font-size:12px;line-height:1.35;letter-spacing:0;color:var(--logo)}
 .article-photos figcaption b{display:block;font-weight:400}
 .article.is-find .article-head h1{font-size:24px;letter-spacing:.14em}
-.find{width:min(530px,100% - 32px);margin:36px auto 0;color:var(--logo)}
+.find{width:min(530px,100% - 32px);margin:3px auto 0;color:var(--logo)}
 .find-text{font-size:14px;line-height:2.07;letter-spacing:.1em}
 .find-text::after{content:"";display:block;clear:both}
 .find-text p{margin:0}
-.find-photo{float:left;width:266px;margin:4px 19px 6px 0}
-.find-photo img,.find-photo .none{width:266px;height:200px;object-fit:cover}
+/* 写真の上端を1行目の文字の上端に、下端を7行目の文字の下端にそろえる（1行＝14px×2.07≒29px） */
+.find-photo{float:left;width:266px;margin:7.5px 19px 7px 0}
+.find-photo img,.find-photo .none{width:266px;height:188px;object-fit:cover}
 .find-link{margin:30px 0 0;text-align:center;font-size:16px;letter-spacing:.15em}
 .find-link a{color:#4a7ff0;font-weight:700;text-decoration:none}
 .find-link a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:600px){
-  .find-photo{float:none;margin:0 auto 12px}
+  .find-photo{float:none;margin:12px auto 12px}
   .find-link{font-size:14px;letter-spacing:.06em}
 }
-@media (max-width:359px){.find-photo{width:100%}.find-photo img,.find-photo .none{width:100%;height:auto;aspect-ratio:266/200}}
+@media (max-width:359px){.find-photo{width:100%}.find-photo img,.find-photo .none{width:100%;height:auto;aspect-ratio:266/188}}
 .news-others{margin-top:33px}
 .mini-news{gap:8px}
 .nc-mini{position:relative;flex:0 0 84px;height:117px;scroll-snap-align:center;border-radius:7px;overflow:hidden;background:var(--bg-card);filter:drop-shadow(0 1.4px 1px rgba(150,150,154,.25));color:var(--ink-sub);text-decoration:none;text-align:center;transition:transform .2s}
