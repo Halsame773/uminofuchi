@@ -1,6 +1,8 @@
 /* 海淵交信室 公式サイト：告知の記事ページ（news.html?id=日付）
    シート「news」の「記事タイトル」「記事本文」「写真1〜3」「説明1〜3」を表示します。
-   写真の指定がない、またはファイルが見つからないときは、写真の場所に「なし」と出します。 */
+   写真の指定がない、またはファイルが見つからないときは、写真の場所に「なし」と出します。
+   「レイアウト」列が「発見」の記事は、友好海淵種発見のお知らせ用の並びになり、
+   「海淵種の名前」「個体番号」から「〇〇の詳しい生態についてはこちら」のリンクを作ります。 */
 {
   const {esc, shown, imgSrc, fmtDate} = window.KAIEN;
   const box = document.getElementById('article');
@@ -25,16 +27,37 @@
     const title = n['記事タイトル'] || [n['タイトル1行目'], n['タイトル2行目']].filter(Boolean).join(' ');
     document.title = `${title}｜海淵交信室`;
     const body = String(n['記事本文'] ?? '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const head = `
+      <header class="article-head">
+        <p class="article-date"><time>${esc(fmtDate(n['日付']))}</time></p>
+        <h1 id="article-title">${esc(title)}</h1>
+      </header>`;
+    // 「レイアウト」が「発見」の記事：写真1枚＋横の文＋本文＋海淵種の紹介ページへのリンク
+    const isFind = String(n['レイアウト'] ?? '').trim() === '発見';
+    box.classList.toggle('is-find', isFind);
+    if (isFind) {
+      const src = imgSrc(n['写真1']);
+      const side = String(n['写真の横の文'] ?? '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const id = String(n['個体番号'] ?? '').trim();
+      const name = String(n['海淵種の名前'] ?? '').trim();
+      box.innerHTML = `${head}
+        <div class="find">
+          <div class="find-top${side.length ? '' : ' solo'}">
+            <figure class="find-photo">${src ? `<img class="photo" src="${esc(src)}" alt="${esc(name)}" width="266" height="200">` : none}</figure>
+            ${side.length ? `<p class="find-side">${side.map(esc).join('<br>')}</p>` : ''}
+          </div>
+          ${body.length ? `<p class="find-body">${body.map(esc).join('<br>')}</p>` : ''}
+          ${id && /^[\w-]+$/.test(id) ? `<p class="find-link">${esc(name || 'この海淵種')}の詳しい生態については<a href="cast.html?id=${encodeURIComponent(id)}">こちら</a></p>` : ''}
+        </div>`;
+      window.KAIEN.withFallback(box, img => img.insertAdjacentHTML('afterend', none) || img.remove());
+      return;
+    }
     const photos = [1, 2, 3].map(i => {
       const src = imgSrc(n['写真' + i]);
       const pic = src ? `<img class="photo" src="${esc(src)}" alt="" width="324" height="182">` : none;
       return `<figure>${pic}${caption(n['説明' + i])}</figure>`;
     }).join('');
-    box.innerHTML = `
-      <header class="article-head">
-        <p class="article-date"><time>${esc(fmtDate(n['日付']))}</time></p>
-        <h1 id="article-title">${esc(title)}</h1>
-      </header>
+    box.innerHTML = `${head}
       ${body.length ? `<p class="article-lead">${body.map(esc).join('<br>')}</p>` : ''}
       <div class="article-photos">${photos}</div>`;
     // 見つからない写真は「なし」に置きかえる（拡張子違いは先に試す）

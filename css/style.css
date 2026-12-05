@@ -192,7 +192,24 @@ a{color:inherit}
 .article-photos .none{display:flex;align-items:center;justify-content:center;background:#d5dceb;color:var(--ink-sub);font-size:16px;letter-spacing:.3em;padding-left:.3em}
 .article-photos figcaption{margin-top:16px;font-size:12px;line-height:1.35;letter-spacing:0;color:var(--logo)}
 .article-photos figcaption b{display:block;font-weight:400}
-.news-others{margin-top:49px}
+.article.is-find .article-head h1{font-size:24px;letter-spacing:.14em}
+.find{width:min(530px,100% - 32px);margin:36px auto 0;color:var(--logo)}
+.find-top{display:flex;justify-content:center;align-items:flex-start;gap:19px}
+.find-photo{flex:0 0 266px;margin:0}
+.find-photo img,.find-photo .none{width:266px;height:200px;object-fit:cover}
+.find-side{flex:0 1 224px;margin:16px 0 0;font-size:14px;line-height:2.07;letter-spacing:.1em}
+.find-body{margin:6px 0 0;font-size:14px;line-height:2.07;letter-spacing:.1em}
+.find-link{margin:30px 0 0;text-align:center;font-size:16px;letter-spacing:.15em}
+.find-link a{color:#4a7ff0;font-weight:700;text-decoration:none}
+.find-link a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:600px){
+  .find-top{flex-direction:column;align-items:center;gap:12px}
+  .find-photo{flex-basis:auto}
+  .find-side{flex-basis:auto;margin-top:0;width:100%}
+  .find-link{font-size:14px;letter-spacing:.06em}
+}
+@media (max-width:359px){.find-photo{flex-basis:auto;width:100%}.find-photo img,.find-photo .none{width:100%;height:auto;aspect-ratio:266/200}}
+.news-others{margin-top:33px}
 .mini-news{gap:8px}
 .nc-mini{position:relative;flex:0 0 84px;height:117px;scroll-snap-align:center;border-radius:7px;overflow:hidden;background:var(--bg-card);filter:drop-shadow(0 1.4px 1px rgba(150,150,154,.25));color:var(--ink-sub);text-decoration:none;text-align:center;transition:transform .2s}
 .nc-mini:hover{transform:translateY(-3px)}
@@ -205,7 +222,7 @@ a{color:inherit}
 .to-top a:hover{text-decoration:underline;text-underline-offset:5px}
 .news-page{padding-bottom:46px}
 @media (max-width:900px){.article-lead br{display:none}.article-lead{text-align:left;width:min(640px,100% - 32px)}}
-@media (max-width:600px){.article-date{font-size:18px}.article-head h1{font-size:22px}.article-lead{font-size:15px;line-height:1.6}}
+@media (max-width:600px){.article-date{font-size:18px}.article-head h1{font-size:22px}.article.is-find .article-head h1{font-size:20px;letter-spacing:.06em}.article-lead{font-size:15px;line-height:1.6}}
 
 /* とても狭い画面（幅360px未満）だけ、カードと写真を画面幅に合わせる */
 @media (max-width:359px){
