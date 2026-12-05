@@ -43,7 +43,7 @@
       box.innerHTML = `${head}
         <div class="find">
           <div class="find-text">
-            <figure class="find-photo">${src ? `<img class="photo" src="${esc(src)}" alt="${esc(name)}" width="266" height="188">` : none}</figure>
+            <figure class="find-photo">${src ? `<img class="photo" src="${esc(src)}" alt="${esc(name)}" width="266" height="198">` : none}</figure>
             ${body.map(t => `<p>${esc(t)}</p>`).join('')}
           </div>
           ${id && /^[\w-]+$/.test(id) ? `<p class="find-link">${esc(name || 'この海淵種')}の詳しい生態については<a href="cast.html?id=${encodeURIComponent(id)}">こちら</a></p>` : ''}
