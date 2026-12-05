@@ -86,6 +86,8 @@ a{color:inherit}
 .about-body{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:center}
 .about-body img{width:368px;aspect-ratio:368/258;object-fit:cover}
 .about-body p{margin:0;font-size:16px;line-height:2.5;letter-spacing:.14em;color:rgba(255,255,255,.75)}
+.about-more{display:block;margin-top:2px;text-align:right;font-size:16px;font-weight:700;letter-spacing:.1em;color:#4f86d6;text-decoration:none}
+.about-more:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* 友好海淵種 */
 .aby{background:var(--bg-deep);color:var(--text);padding-bottom:48px}
@@ -310,3 +312,25 @@ a{color:inherit}
   .layers{padding-right:8px}.layer .bar{flex:1 1 auto}
   .ruins{width:min(190px,calc(100% - 83px));height:auto;aspect-ratio:190/109}
 }
+
+/* 室長挨拶のページ（greeting.html） */
+.greet{background:linear-gradient(#99adc8,#8295ae 40%,#56627d);color:var(--text);padding-bottom:44px}
+.greet .ttl{color:var(--text)}
+.greet-in{width:708px;margin:40px auto 0}
+.greet-title{margin:0;padding-left:20px;border-left:6px solid rgba(249,252,255,.8);font-size:32px;line-height:1.3;font-weight:700;letter-spacing:.2em;color:rgba(249,252,255,.85)}
+/* 写真を本文に回り込ませる。写真の上端は1行目の文字の上端にそろえる（1行＝16px×2.5＝40px） */
+.greet-text{margin-top:14px;font-size:16px;line-height:2.5;letter-spacing:.2em;color:rgba(255,255,255,.78)}
+.greet-text::after{content:"";display:block;clear:both}
+.greet-text p{margin:0}
+.greet-photo{float:left;width:304px;margin:12px 34px 0 0}
+.greet-photo img{width:304px;height:347px;object-fit:cover}
+.greet-photo figcaption{margin-top:16px;text-align:right;font-size:12px;line-height:1;font-weight:700;letter-spacing:.1em}
+.greet .to-top{margin-top:50px}
+.greet .to-top a{color:var(--text);font-size:16px;letter-spacing:.39em;padding-left:.39em}
+@media (max-width:739px){.greet-in{width:auto;padding-inline:16px}}
+@media (max-width:600px){
+  .greet-title{font-size:24px}
+  .greet-text{font-size:15px;line-height:2.1;letter-spacing:.08em}
+  .greet-photo{float:none;margin:6px auto 20px}
+}
+@media (max-width:335px){.greet-photo,.greet-photo img{width:100%}.greet-photo img{height:auto;aspect-ratio:304/347}}
