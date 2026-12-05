@@ -1,7 +1,7 @@
 /* 海淵交信室 公式サイト：告知の記事ページ（news.html?id=日付）
    シート「news」の「記事タイトル」「記事本文」「写真1〜3」「説明1〜3」を表示します。
    写真の指定がない、またはファイルが見つからないときは、写真の場所に「なし」と出します。
-   「レイアウト」列が「発見」の記事は、友好海淵種発見のお知らせ用の並びになり、
+   「レイアウト」列が「発見」の記事は、友好海淵種発見のお知らせ用の並び（写真の横から本文が流れる）になり、
    「海淵種の名前」「個体番号」から「〇〇の詳しい生態についてはこちら」のリンクを作ります。 */
 {
   const {esc, shown, imgSrc, fmtDate} = window.KAIEN;
@@ -32,21 +32,20 @@
         <p class="article-date"><time>${esc(fmtDate(n['日付']))}</time></p>
         <h1 id="article-title">${esc(title)}</h1>
       </header>`;
-    // 「レイアウト」が「発見」の記事：写真1枚＋横の文＋本文＋海淵種の紹介ページへのリンク
+    // 「レイアウト」が「発見」の記事：写真1枚を本文に回り込ませ、海淵種の紹介ページへのリンク
     const isFind = String(n['レイアウト'] ?? '').trim() === '発見';
     box.classList.toggle('is-find', isFind);
     if (isFind) {
       const src = imgSrc(n['写真1']);
-      const side = String(n['写真の横の文'] ?? '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
       const id = String(n['個体番号'] ?? '').trim();
       const name = String(n['海淵種の名前'] ?? '').trim();
+      // 写真は本文の中に回り込ませる（文章が写真の横から下へ続けて流れる）
       box.innerHTML = `${head}
         <div class="find">
-          <div class="find-top${side.length ? '' : ' solo'}">
+          <div class="find-text">
             <figure class="find-photo">${src ? `<img class="photo" src="${esc(src)}" alt="${esc(name)}" width="266" height="200">` : none}</figure>
-            ${side.length ? `<p class="find-side">${side.map(esc).join('<br>')}</p>` : ''}
+            ${body.map(t => `<p>${esc(t)}</p>`).join('')}
           </div>
-          ${body.length ? `<p class="find-body">${body.map(esc).join('<br>')}</p>` : ''}
           ${id && /^[\w-]+$/.test(id) ? `<p class="find-link">${esc(name || 'この海淵種')}の詳しい生態については<a href="cast.html?id=${encodeURIComponent(id)}">こちら</a></p>` : ''}
         </div>`;
       window.KAIEN.withFallback(box, img => img.insertAdjacentHTML('afterend', none) || img.remove());
