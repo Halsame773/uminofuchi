@@ -194,8 +194,8 @@ a{color:inherit}
 .article-photos figcaption b{display:block;font-weight:400}
 .article.is-find .article-head h1{font-size:24px;letter-spacing:.14em}
 .find{width:min(530px,100% - 32px);margin:18px auto 0;color:var(--logo)}
-/* 本文：16px・字間控えめ。日本語は文節の切れ目で折り返す（対応ブラウザのみ） */
-.find-text{font-size:16px;line-height:1.9;letter-spacing:.04em;word-break:auto-phrase}
+/* 本文：16px・字間控えめ。自動で折り返す（句読点の都合で行末が1〜2文字ぶん短くなることがある） */
+.find-text{font-size:16px;line-height:1.9;letter-spacing:.04em}
 .find-text::after{content:"";display:block;clear:both}
 .find-text p{margin:0}
 .find-text p+p{margin-top:.6em}

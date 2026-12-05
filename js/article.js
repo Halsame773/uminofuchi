@@ -37,6 +37,8 @@
     box.classList.toggle('is-find', isFind);
     if (isFind) {
       const src = imgSrc(n['写真1']);
+      // 本文の書き方：空行（改行2回）で段落を分け、改行1回はその位置で行を変える。それ以外は自動で折り返す
+      const paras = String(n['記事本文'] ?? '').split(/\r?\n\s*\r?\n/).map(t => t.trim()).filter(Boolean);
       const id = String(n['個体番号'] ?? '').trim();
       const name = String(n['海淵種の名前'] ?? '').trim();
       // 写真は本文の中に回り込ませる（文章が写真の横から下へ続けて流れる）
@@ -44,7 +46,7 @@
         <div class="find">
           <div class="find-text">
             <figure class="find-photo">${src ? `<img class="photo" src="${esc(src)}" alt="${esc(name)}" width="266" height="198">` : none}</figure>
-            ${body.map(t => `<p>${esc(t)}</p>`).join('')}
+            ${paras.map(t => `<p>${t.split(/\r?\n/).map(x => esc(x.trim())).join('<br>')}</p>`).join('')}
           </div>
           ${id && /^[\w-]+$/.test(id) ? `<p class="find-link">${esc(name || 'この海淵種')}の詳しい生態については<a href="cast.html?id=${encodeURIComponent(id)}">こちら</a></p>` : ''}
         </div>`;
