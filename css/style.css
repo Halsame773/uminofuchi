@@ -416,3 +416,32 @@ a{color:inherit}
 .nf .gd-btns{margin-top:40px}
 .nf .gd-btns a{background:rgba(249,252,255,.15);border:1px solid rgba(249,252,255,.5)}
 @media (max-width:600px){.nf-in h1{font-size:22px;letter-spacing:.08em}}
+
+/* スマホのメニュー（幅768px以下。js/header.js が作る） */
+.menu-btn,.drawer{display:none}
+@media (max-width:768px){
+  .has-drawer .hd-in{height:64px;min-height:0;flex-wrap:nowrap;padding-top:0}
+  .has-drawer .hd .nav,.has-drawer .hd .hd-side{display:none}
+  .menu-btn{display:block;position:relative;margin-left:auto;width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer;z-index:31}
+  .menu-btn span{position:absolute;left:10px;width:24px;height:2px;border-radius:1px;background:var(--logo);transition:transform .3s,opacity .2s}
+  .menu-btn span:nth-child(1){top:14px}.menu-btn span:nth-child(2){top:21px}.menu-btn span:nth-child(3){top:28px}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .drawer{display:block;position:fixed;inset:0;z-index:9;pointer-events:none}
+  .drawer.open{pointer-events:auto}
+  .drawer-bg{position:absolute;inset:0;background:rgba(16,24,38,.45);opacity:0;transition:opacity .3s}
+  .drawer.open .drawer-bg{opacity:1}
+  .drawer-panel{position:absolute;top:var(--hd-h,64px);right:0;bottom:0;z-index:1;width:min(300px,82vw);display:flex;flex-direction:column;overflow-y:auto;background:var(--bg-header);box-shadow:-6px 0 16px rgba(19,20,22,.25);transform:translateX(100%);transition:transform .35s ease}
+  .drawer.open .drawer-panel{transform:none}
+  .drawer-nav{display:flex;flex-direction:column;padding:16px 0}
+  .drawer-link{padding:14px 28px;font-size:18px;letter-spacing:.14em;color:var(--logo);text-decoration:none;border-bottom:1px solid rgba(78,92,134,.15)}
+  .drawer-link[aria-current]{font-weight:700}
+  .drawer-link:hover{background:rgba(78,92,134,.06)}
+  .drawer-foot{margin-top:auto;padding:20px 28px 28px;display:flex;flex-direction:column;gap:14px;border-top:1px solid rgba(78,92,134,.15)}
+  .drawer-contact{font-size:14px;letter-spacing:.12em;color:var(--logo)}
+  .drawer-x{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.12em;color:var(--logo);text-decoration:none}
+  .drawer-x span{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#2a2f3c;color:#fff;font:400 18px/1 Arial,sans-serif}
+  .drawer-open,.drawer-open body{overflow:hidden}
+}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){.drawer-panel,.drawer-bg,.menu-btn span{transition:none}}
