@@ -116,7 +116,7 @@
     }).join('');
     // 画像が見つからないときは、写真の枠ごと隠す
     withFallback(castBox, img => img.remove());
-    window.KAIEN.carousel?.(castBox);
+    // トップの海淵種カードは横スクロールにせず、1行3枚で下へ並べて全部表示する
   }
 
   /* ---------- よくあるご質問 ---------- */

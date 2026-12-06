@@ -454,5 +454,3 @@ a{color:inherit}
 .many>*{flex-shrink:0;scroll-snap-align:center}
 .many.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .many.dragging a{pointer-events:none}
-.cast-grid.many{padding-block:8px 14px}
-.cast-grid.many .cast{flex-basis:min(320px,calc(100vw - 64px))}
