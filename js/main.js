@@ -20,9 +20,14 @@
   const cardFile = n => String(n['画像']).trim() === 'logo' || !imgSrc(n['画像']) ? 'images/news-logo.jpg' : imgSrc(n['画像']);
   // シートの「リンク」に外部のURLがあればそちらへ、なければ記事ページへ
   const cardHref = n => safeLink(n['リンク']) || newsUrl(n);
+  // 日付（A.S.349/12/01 など）の新しい順に並べる。日付が読めない行は後ろへ
+  const dateKey = n => {
+    const m = String(n['日付'] ?? '').match(/(\d+)\D+(\d+)\D+(\d+)/);
+    return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : -1;
+  };
   function renderNews(rows) {
     if (!newsBox) return;
-    const items = rows.filter(shown);
+    const items = rows.filter(shown).sort((a, b) => dateKey(b) - dateKey(a));
     const cur = window.KAIEN.currentNews;
     newsBox.innerHTML = items.map(n => {
       const here = cur && n === cur;
@@ -45,6 +50,7 @@
       `<button type="button" aria-label="${i + 1}件目の告知" aria-current="false"></button>`).join('');
     [...dotsBox.children].forEach((b, i) => b.addEventListener('click', () => showNews(i)));
     const ci = items.indexOf(cur);
+    window.KAIEN.carousel?.(newsBox, ci >= 0 ? ci : undefined);
     if (ci >= 0) requestAnimationFrame(() => showNews(ci, 'auto'));
     markNews();
     renderPast(items);
@@ -74,7 +80,8 @@
     const cards = [...newsBox.children];
     if (!cards.length) return;
     i = Math.max(0, Math.min(cards.length - 1, i));
-    newsBox.scrollTo({left: cards[i].offsetLeft - (newsBox.clientWidth - cards[i].offsetWidth) / 2, behavior});
+    const left = newsBox.scrollLeft + cards[i].getBoundingClientRect().left - newsBox.getBoundingClientRect().left - (newsBox.clientWidth - cards[i].offsetWidth) / 2;
+    newsBox.scrollTo({left, behavior});
   }
   function markNews() {
     if (!newsBox) return;
@@ -109,6 +116,7 @@
     }).join('');
     // 画像が見つからないときは、写真の枠ごと隠す
     withFallback(castBox, img => img.remove());
+    window.KAIEN.carousel?.(castBox);
   }
 
   /* ---------- よくあるご質問 ---------- */

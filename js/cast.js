@@ -81,8 +81,9 @@
     withFallback(minis, img => img.remove());
     dots.innerHTML = items.map((m, k) => `<button type="button" aria-label="${k + 1}体目" aria-current="${m === c}"></button>`).join('');
     // ページ全体は動かさず、カードの列の中だけを横に動かす
-    const center = (el, smooth) => el && minis.scrollTo({left: el.offsetLeft - (minis.clientWidth - el.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto'});
+    const center = (el, smooth) => el && minis.scrollTo({left: minis.scrollLeft + el.getBoundingClientRect().left - minis.getBoundingClientRect().left - (minis.clientWidth - el.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto'});
     [...dots.children].forEach((b, k) => b.addEventListener('click', () => center(minis.children[k], true)));
+    window.KAIEN.carousel?.(minis, items.indexOf(c));
     center(minis.querySelector('.current'), false);
   }
 
