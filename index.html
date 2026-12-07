@@ -18,10 +18,11 @@
     <a class="logo" href="#top"><img src="images/logo.png" alt=""><span>海淵交信室</span></a>
     <nav class="nav" aria-label="メインメニュー">
       <a href="#top">HOME</a>
+      <a href="#next">開室情報</a>
       <a href="#news">告知</a>
       <a href="#about">海淵交信室</a>
       <a href="#abyssian">海淵種紹介</a>
-      <a href="guide.html">ご来訪</a>
+      <a href="#world">世界</a>
       <a href="#qa">Q&amp;A</a>
     </nav>
     <div class="hd-side">
@@ -42,11 +43,25 @@
 
   <section class="info" aria-label="開室情報">
     <strong>2027年2月 OPEN予定</strong>
-    <span>第4木曜日 22-23時</span>
-    <a class="info-link" href="guide.html">ご来訪の手引き→</a>
   </section>
 
-  <section class="news" id="news">
+  <section class="next" id="next" data-depth="1">
+    <div class="ttl"><h2>次回の開室</h2><small>NEXT OPEN</small></div>
+    <div class="next-card">
+      <div class="next-when">
+        <p class="next-date" id="next-date">2027.02.25<small>THU</small></p>
+        <p class="next-time">22:00 – 23:00</p>
+      </div>
+      <ul class="next-points">
+        <li><b>対応環境</b>PC版のみ（デスクトップ可）</li>
+        <li><b>参加方法</b>事前抽選枠／当日リクイン枠</li>
+        <li><b>ご注意</b>日本語でのボイスチャットが必須です</li>
+      </ul>
+      <a class="next-btn" href="guide.html">ご来訪の手引き →</a>
+    </div>
+  </section>
+
+  <section class="news" id="news" data-depth="2">
     <div class="ttl"><h2>告知</h2><small>NEWS</small></div>
     <div class="cards" id="news-cards" tabindex="0" aria-label="告知の一覧"></div>
     <div class="dots" id="news-dots" role="group" aria-label="告知の切り替え"></div>
@@ -56,7 +71,7 @@
     </div>
   </section>
 
-  <section class="about" id="about">
+  <section class="about" id="about" data-depth="3">
     <div class="ttl"><h2>海淵交信室</h2><small>ABOUT</small></div>
     <div class="wrap about-body">
       <img src="images/about.jpg" alt="海淵交信室の内部。大きな窓の向こうを魚の群れが泳いでいる">
@@ -67,18 +82,30 @@
     </div>
   </section>
 
-  <section class="aby" id="abyssian">
+  <section class="aby" id="abyssian" data-depth="4">
     <div class="ttl"><h2>友好海淵種</h2><small>ABYSSIAN</small></div>
     <div class="cast-grid" id="cast-cards"></div>
   </section>
 
-  <section class="qa" id="qa">
+  <section class="world" id="world" data-depth="5">
+    <div class="ttl"><h2>海淵の世界</h2><small>WORLD</small></div>
+    <div class="world-body">
+      <p class="world-lead">海は、光の届く「陽光層」から、未だ誰も到達したことのない「最深層」まで、<br>七つの層に分けられています。<br>その深みには、人語を解する未知の知的生命体「海淵種」と、<br>かつて人間が暮らした街の名残が眠っています。</p>
+      <ol class="world-layers" aria-label="海の七つの層">
+        <li style="--c:#91bce4">陽光層</li><li style="--c:#6da4d2">薄明層</li><li style="--c:#4f90c5" class="here">夜半層</li><li style="--c:#4476a6">宵闇層</li><li style="--c:#345a7d">暗黒層</li><li style="--c:#1e364c">深淵層</li><li style="--c:#0e1822">最深層</li>
+      </ol>
+      <p class="world-note">海淵交信室は、夜半層に位置しています。</p>
+      <a class="next-btn world-btn" href="archive.html">観測アーカイブを見る →</a>
+    </div>
+  </section>
+
+  <section class="qa" id="qa" data-depth="6">
     <div class="ttl"><h2>よくあるご質問</h2><small>Q&amp;A</small></div>
     <div class="faq" id="faq"></div>
   </section>
 </main>
 
-<footer class="ft" id="footer">
+<footer class="ft" id="footer" data-depth="7">
   <div class="ft-in">
     <div>
       <p class="brand ft-brand"><img src="images/title.png" alt="海の淵にて" width="524" height="115" loading="lazy"></p>
@@ -97,5 +124,7 @@
 <script src="js/data.js"></script>
 <script src="js/carousel.js"></script>
 <script src="js/main.js"></script>
+<script src="js/next.js"></script>
+<script src="js/fx.js"></script>
 </body>
 </html>

@@ -314,7 +314,7 @@ a{color:inherit}
 }
 
 /* 室長挨拶のページ（greeting.html） */
-.greet{background:linear-gradient(#99adc8,#8295ae 40%,#56627d);color:var(--text);padding-bottom:44px}
+.greet{background:linear-gradient(#99adc8,#8295ae 33%,var(--bg-deep));color:var(--text);padding-bottom:44px}
 .greet .ttl{color:var(--text)}
 .greet-in{width:708px;margin:40px auto 0}
 .greet-title{margin:0;padding-left:20px;border-left:6px solid rgba(249,252,255,.8);font-size:32px;line-height:1.3;font-weight:700;letter-spacing:.2em;color:rgba(249,252,255,.85)}
@@ -454,3 +454,90 @@ a{color:inherit}
 .many>*{flex-shrink:0;scroll-snap-align:center}
 .many.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .many.dragging a{pointer-events:none}
+
+/* 深海の演出（js/fx.js）：試作 */
+.fx-host{position:relative}
+.fx-host>:not(.fx-canvas):not(.hero-video):not(.fx-rays){position:relative;z-index:1}
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* 水面から差す光 */
+.fx-rays{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+.fx-rays i{position:absolute;top:-20%;height:130%;width:120px;background:linear-gradient(rgba(205,235,255,.32),rgba(205,235,255,.08) 55%,transparent 80%);filter:blur(22px);transform-origin:top center;animation:fx-ray 16s ease-in-out infinite alternate}
+.fx-rays i:nth-child(1){left:14%;transform:rotate(16deg);animation-duration:17s}
+.fx-rays i:nth-child(2){left:38%;width:70px;transform:rotate(12deg);animation-duration:13s;animation-delay:-4s}
+.fx-rays i:nth-child(3){left:58%;width:160px;transform:rotate(18deg);animation-duration:19s;animation-delay:-9s}
+.fx-rays i:nth-child(4){left:80%;width:90px;transform:rotate(14deg);animation-duration:15s;animation-delay:-2s}
+@keyframes fx-ray{0%{opacity:.35;translate:-30px 0}50%{opacity:.85}100%{opacity:.45;translate:40px 0}}
+/* 深く潜るほど、四隅がほんのり暗くなる */
+.fx-shade{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(ellipse 75% 70% at center,transparent 60%,rgba(4,10,22,.4) 100%)}
+/* 深度計：細い線と数字だけ。背景の明るさに合わせて色が反転する */
+.fx-depth{position:fixed;right:28px;top:50%;z-index:8;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;mix-blend-mode:difference;pointer-events:none;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:400}
+.fx-depth-cap{writing-mode:vertical-rl;font-size:12px;letter-spacing:.42em;opacity:.75}
+.fx-depth-track{position:relative;width:1px;height:220px;background:rgba(255,255,255,.35)}
+/* 7つの層の区切りの目盛り */
+.fx-depth-track::before{content:"";position:absolute;left:-3px;width:7px;top:0;bottom:0;background:repeating-linear-gradient(transparent 0 calc(100%/7 - 1px),rgba(255,255,255,.55) calc(100%/7 - 1px) calc(100%/7))}
+.fx-depth-pin{position:absolute;left:-6px;width:13px;height:1px;background:#fff;transition:top .2s ease-out}
+.fx-depth-pin::after{content:"";position:absolute;right:-5px;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff}
+.fx-depth-no{font-size:16px;letter-spacing:.06em;line-height:1}
+.fx-depth-no em{font-style:normal}
+.fx-depth-no small{font-size:12px;opacity:.6;margin-left:1px}
+.fx-depth-name{writing-mode:vertical-rl;font-size:13px;letter-spacing:.5em;min-height:5em}
+.fx-depth-name.swap{animation:fx-swap .6s ease}
+@keyframes fx-swap{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+@media (max-width:1279px){
+  .fx-depth{top:auto;bottom:18px;right:18px;transform:none;flex-direction:row;align-items:baseline;gap:8px;opacity:0;transition:opacity .5s}
+  .fx-depth.moving{opacity:1}
+  .fx-depth-cap,.fx-depth-track{display:none}
+  .fx-depth-name{writing-mode:horizontal-tb;min-height:0;letter-spacing:.3em}
+}
+@media (prefers-reduced-motion:reduce){.fx-depth-name.swap{animation:none}.fx-depth-pin{transition:none}}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+
+/* トップ：次回の開室（試作） */
+.next{background:linear-gradient(#f9fcff,var(--bg-pale));color:var(--ink);padding-bottom:40px}
+.next-card{width:min(784px,100% - 32px);margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:20px 48px;align-items:center;padding:28px 40px;background:#fff;border-radius:16px;box-shadow:0 3px 10px rgba(78,92,134,.12)}
+.next-when{text-align:center;color:var(--logo)}
+.next-date{margin:0;font-size:36px;line-height:1.1;letter-spacing:.06em;font-weight:700}
+.next-date small{margin-left:8px;font-size:16px;letter-spacing:.14em;font-weight:400}
+.next-time{margin:6px 0 0;font-size:18px;letter-spacing:.12em}
+.next-count{margin:10px 0 0;font-size:14px;letter-spacing:.1em;color:var(--ink-sub)}
+.next-count b{font-size:24px;color:var(--logo);margin:0 2px}
+.next-count .live{display:inline-block;padding:4px 14px;border-radius:14px;background:#db3636;color:#fff;font-weight:700;letter-spacing:.14em}
+.next-points{margin:0;padding:0 0 0 32px;list-style:none;border-left:1px solid rgba(78,92,134,.2);font-size:16px;line-height:1.6;letter-spacing:.04em}
+.next-points li+li{margin-top:8px}
+.next-points b{display:inline-block;min-width:5.5em;margin-right:8px;font-size:12px;letter-spacing:.14em;color:var(--ink-sub);font-weight:400}
+.next-btn{grid-column:1/-1;justify-self:center;display:inline-block;padding:10px 28px;border-radius:24px;background:var(--logo);color:#fff;text-decoration:none;font-size:16px;letter-spacing:.14em;transition:transform .2s,box-shadow .2s}
+.next-btn:hover{transform:translateY(-3px);box-shadow:0 7px 12px rgba(0,0,0,.2)}
+@media (max-width:700px){
+  .next-card{grid-template-columns:1fr;padding:24px 20px}
+  .next-points{padding:16px 0 0;border-left:0;border-top:1px solid rgba(78,92,134,.2)}
+  .next-date{font-size:30px}
+}
+
+/* トップ：海淵の世界（試作） */
+.world{background:linear-gradient(var(--bg-deep),var(--bg-qa));color:var(--text);padding-bottom:64px}
+.world-body{width:min(784px,100% - 32px);margin:0 auto;text-align:center}
+.world-lead{margin:0;font-size:16px;line-height:2.1;letter-spacing:.1em;opacity:.9}
+.world-layers{display:flex;margin:32px auto 0;padding:0;list-style:none;max-width:700px;border-radius:6px;overflow:hidden}
+.world-layers li{flex:1;padding:12px 0;background:var(--c);font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.85)}
+.world-layers li.here{box-shadow:inset 0 0 0 2px rgba(255,255,255,.9);font-weight:700}
+.world-note{margin:12px 0 0;font-size:14px;letter-spacing:.1em;opacity:.75}
+.world-btn{margin-top:28px;background:rgba(249,252,255,.12);border:1px solid rgba(249,252,255,.5)}
+@media (max-width:600px){
+  .world-lead{text-align:left;font-size:15px}
+  .world-lead br{display:none}
+  .world-layers{flex-direction:column}
+  .world-layers li{padding:8px 0}
+}
+
+/* トップの告知欄：上の「次回の開室」（淡い青）と下の「海淵交信室」（青灰色）のあいだの色でつなぐ */
+#news{background:linear-gradient(#ebf4ff,#c4d2e4 55%,#99adc8)}
+
+/* トップの告知欄の色に合わせて、過去の告知の帯を落ち着いた紺の濃淡にする（明るい青の交互はちらついて見えるため） */
+#news .nl a{background:#4e5c86}
+#news .nl.alt a{background:#5d6d98}
+#news .nl::before{background:#7d93c0}
+#news .nl.alt::before{background:#4e5c86}
+#news .news-line::before{background:#4e5c86;opacity:.55}
+#news .dots button{background:rgba(78,92,134,.28)}
+#news .dots button[aria-current=true]{background:#fff;box-shadow:0 0 0 1px rgba(78,92,134,.35) inset}
